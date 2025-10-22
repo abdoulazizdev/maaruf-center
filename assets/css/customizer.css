@@ -1,0 +1,148 @@
+/* Customizer Styles pour l'ordre des sections */
+.sections-order-container {
+    margin-top: 10px;
+}
+
+.sections-order-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.section-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    cursor: move;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.section-item:last-child {
+    border-bottom: none;
+}
+
+.section-item:hover {
+    background: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.section-item.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid #0073aa;
+    border-radius: 4px;
+    transform: rotate(2deg);
+}
+
+.section-item.ui-sortable-placeholder {
+    background: #e3f2fd;
+    border: 2px dashed #0073aa;
+    height: 50px;
+    visibility: visible;
+}
+
+.section-handle {
+    margin-right: 10px;
+    color: #666;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.section-handle:hover {
+    color: #0073aa;
+}
+
+.section-name {
+    flex: 1;
+    font-weight: 500;
+    font-size: 14px;
+    color: #333;
+}
+
+.section-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.status-indicator {
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.status-indicator.enabled {
+    color: #46b450;
+}
+
+.status-indicator.disabled {
+    color: #dc3232;
+}
+
+/* Animation pour le drag & drop */
+.sections-order-list .section-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sections-order-list .section-item.ui-sortable-helper {
+    animation: dragPulse 1s infinite alternate;
+}
+
+@keyframes dragPulse {
+    from {
+        transform: rotate(2deg) scale(1);
+    }
+    to {
+        transform: rotate(2deg) scale(1.02);
+    }
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 782px) {
+    .section-item {
+        padding: 10px 12px;
+    }
+    
+    .section-name {
+        font-size: 13px;
+    }
+    
+    .section-handle {
+        margin-right: 8px;
+        font-size: 14px;
+    }
+}
+
+/* Style pour l'état de survol des éléments */
+.section-item:hover .section-handle {
+    transform: scale(1.1);
+}
+
+.section-item:hover .section-name {
+    color: #0073aa;
+}
+
+/* Indicateur de tri en cours */
+.sections-order-list.ui-sortable-sorting .section-item:not(.ui-sortable-helper):not(.ui-sortable-placeholder) {
+    opacity: 0.8;
+}
+
+/* Messages d'aide */
+.sections-order-container .description {
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+.sections-order-container .description small {
+    font-size: 12px;
+}
